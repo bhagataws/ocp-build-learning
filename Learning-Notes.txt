@@ -6,6 +6,9 @@ oc get bc,is,build  :- Get BuildConfig, Build and image stream
 
 oc set triggers deployment/flask-app --from-image=example:latest   -c example :- Set auto rollout from image update
 
+oc new-app https://github.com/<username>/ocp-builder.git#main --name=ocp-builder
+
+
 In BuildConfig, we need to specify:
 
 1. How the container image should be built and where the resulting image should be pushed (either to an ImageStream in the internal OpenShift registry or to an external image repository).
