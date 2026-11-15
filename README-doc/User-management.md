@@ -185,8 +185,6 @@ oc auth can-i create pods -n <project> --as Sonu
 
 ## 5. Cleanup / Delete a User
 
-Deleting only the htpasswd entry is **not enough**. Remove all three parts:
-
 ```bash
 # 1. Remove the user from users.htpasswd
 htpasswd -D users.htpasswd Sonu
@@ -199,6 +197,12 @@ oc create secret generic htpass-secret --from-file=htpasswd=users.htpasswd \
 oc delete user Sonu
 oc delete identity developer:Sonu
 ```
+
+> **Note:** The change is not instant. Wait about **3-5 minutes** (OAuth pods restart and caches refresh), then verify with `oc get users` and `oc get identity`.
+
+Optional extras (only if the user still seems active):
+- Remove the htpasswd entry **before** deleting the User, otherwise a new login recreates it.
+- `oc logout` clears the old user from your local kubeconfig context.
 
 ---
 
