@@ -1,0 +1,22 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: nginx-backup
+  namespace: openshift-adp
+spec:
+  includedNamespaces:
+    - oadp-demo
+  storageLocation: default
+  ttl: 720h
+---
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: keycloak-full-backup
+  namespace: openshift-adp
+spec:
+  includedNamespaces:
+    - keycloak
+  storageLocation: default
+  ttl: 720h
+  defaultVolumesToFsBackup: true

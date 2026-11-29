@@ -1,0 +1,17 @@
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: daily-cluster-backup
+  namespace: openshift-adp
+spec:
+  schedule: "30 20 * * *"
+  template:
+    includedNamespaces:
+      - "*"
+    excludedNamespaces:
+      - openshift-adp
+      - openshift-monitoring
+      - openshift-logging
+    storageLocation: default
+    ttl: 720h
+    defaultVolumesToFsBackup: true

@@ -1,0 +1,27 @@
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata:
+  name: dpa-sample
+  namespace: openshift-adp
+spec:
+  configuration:
+    velero:
+      defaultPlugins:
+        - gcp
+        - openshift
+      resourceTimeout: 10m
+    nodeAgent:
+      enable: true
+      uploaderType: kopia
+
+  backupLocations:
+    - name: default
+      velero:
+        provider: gcp
+        default: true
+        credential:
+          name: cloud-credentials-gcp
+          key: cloud
+        objectStorage:
+          bucket: openshift-oadp
+          prefix: velero
