@@ -47,12 +47,12 @@ oc apply -f OADP-Operator/03-backup-deploy.yaml
 oc get pods,svc -n oadp-demo
 ```
 
-The backup examples are in [`04-backup-run.yaml`](../OADP-Operator/04-backup-run.yaml). They currently target `keycloak`, not `oadp-demo`:
+The backup examples are in [`04-backup-run.yaml`](../OADP-Operator/04-backup-run.yaml):
 
-- `nginx-backup` includes the `keycloak` namespace and does not request file-system volume backup.
+- `nginx-backup` includes `oadp-demo`, matching the sample Nginx workload, and does not request file-system volume backup.
 - `keycloak-full-backup` includes `keycloak` and sets `defaultVolumesToFsBackup: true`.
 
-To back up the sample Nginx workload instead, change the relevant `includedNamespaces` entry to `oadp-demo` before applying. Make sure the namespace in the Backup matches the namespace containing the resources you intend to protect.
+Make sure each Backup's `includedNamespaces` matches the namespace containing the resources you intend to protect.
 
 ```bash
 oc apply -f OADP-Operator/04-backup-run.yaml
@@ -100,7 +100,7 @@ Applying the manifest creates or updates the schedule; it does not create an imm
 | Backup fails or is partial | `oc describe backup <name> -n openshift-adp`; confirm the namespace exists and volumes can be accessed by Node Agent. |
 | No workload appears after restore | Confirm the Backup completed, the Restore references its exact name, and you are checking the namespace included in that backup. |
 | Persistent data is missing | Check the Backup/Restore details and Node Agent status; confirm the backup used file-system backup or the appropriate storage snapshot integration. |
-| Sample backup has no Nginx resources | The sample workload is in `oadp-demo`, while the current Backup examples target `keycloak`. Align the namespace before applying the Backup. |
+| Nginx is missing from the backup | Confirm the workload is in `oadp-demo` and `nginx-backup` includes `oadp-demo`; check the Backup status and errors. |
 
 Useful checks:
 
